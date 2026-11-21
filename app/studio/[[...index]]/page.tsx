@@ -3,14 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import config from '@/sanity.config';
 import { isSanityConfigured } from '@/sanity/env';
 import { ArrowLeft, CheckCircle2, Terminal } from 'lucide-react';
 
-const NextStudio = dynamic(
-  () => import('next-sanity/studio').then((mod) => mod.NextStudio),
-  { ssr: false }
-);
 const StudioClient = dynamic(() => import('@/components/StudioClient'), {
   ssr: false,
 });
@@ -79,6 +74,5 @@ NEXT_PUBLIC_SANITY_API_VERSION="2024-11-01"`}</code>
     );
   }
 
-  return <NextStudio config={config} />;
   return <StudioClient />;
 }

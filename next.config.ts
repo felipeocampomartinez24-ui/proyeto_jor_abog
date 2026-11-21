@@ -19,11 +19,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  experimental: {
-    webpackBuildWorker: false,
-    workerThreads: true,
-    cpus: 1,
-  },
   images: {
     remotePatterns: [
       {

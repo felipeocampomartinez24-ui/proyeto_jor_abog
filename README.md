@@ -1,0 +1,88 @@
+# Criterio y Rumbo
+
+Portal editorial construido con Next.js 15 (App Router), Tailwind CSS v4 y Sanity CMS v4.
+Publica tres secciones fijas —**Noticias Jurídicas**, **Bitácora de Viaje** y **Cúspides e Historias**—
+con lectura optimizada, metadatos OpenGraph y un estudio editorial embebido en `/studio`.
+
+## Requisitos
+
+- Node.js 20+
+- npm 10+ (también funciona pnpm)
+
+## Puesta en marcha
+
+```bash
+npm install
+cp .env.example .env.local   # en Windows: Copy-Item .env.example .env.local
+npm run dev
+```
+
+El sitio queda disponible en `http://localhost:3000`.
+
+### Modo archivo local
+
+Si las variables de Sanity no están configuradas (o el proyecto no responde), el portal
+sirve automáticamente el archivo editorial local definido en `sanity/lib/fallbackData.ts`.
+Esto permite desarrollar la interfaz sin credenciales del CMS.
+
+## Variables de entorno
+
+| Variable | Obligatoria | Descripción |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | No | URL canónica del sitio (metadata, sitemap, enlaces absolutos). |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Para CMS | Project ID de Sanity. Si falta, se usa el archivo local. |
+| `NEXT_PUBLIC_SANITY_DATASET` | Para CMS | Dataset de Sanity (por defecto `production`). |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Para CMS | Versión de API en formato `YYYY-MM-DD`. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | No | Correo del consejo editorial. |
+| `NEXT_PUBLIC_CONTACT_CITY` | No | Ciudad de la redacción. |
+| `NEXT_PUBLIC_WHATSAPP_URL` | No | Enlace `https://wa.me/...`. Si está vacío, no se muestra. |
+| `NEXT_PUBLIC_WHATSAPP_DISPLAY` | No | Texto visible del enlace de WhatsApp. |
+| `NEXT_PUBLIC_ISSN` | No | ISSN digital. Si está vacío, no se muestra. |
+| `NEXT_PUBLIC_SOCIAL_X` | No | Perfil de X (Twitter). |
+| `NEXT_PUBLIC_SOCIAL_LINKEDIN` | No | Perfil de LinkedIn. |
+| `NEXT_PUBLIC_SOCIAL_FACEBOOK` | No | Página de Facebook. |
+
+Solo se usan variables `NEXT_PUBLIC_*`: **no hay tokens de escritura ni secretos** en el
+repositorio. `.env.local` está ignorado por Git.
+
+## Scripts
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo. |
+| `npm run build` | Build de producción. |
+| `npm run start` | Servidor de producción. |
+| `npm run lint` | ESLint con configuración plana (`eslint.config.mjs`). |
+| `npm run clean` | Limpia artefactos de Next.js. |
+
+## Rutas
+
+- `/` — portada con artículo destacado y feed filtrable.
+- `/noticias-juridicas`
+- `/bitacora-de-viaje`
+- `/cuspides-e-historias`
+- `/articulo/[slug]` — detalle con PortableText, metadatos y botones de compartir.
+- `/historia-y-contactos` — reseña editorial y canales de contacto.
+- `/studio` — Sanity Studio embebido (bloqueado en `robots.txt`).
+- `/robots.txt` y `/sitemap.xml` — generados dinámicamente.
+
+## Estructura
+
+```
+app/                    Rutas del App Router
+components/             Componentes de presentación
+lib/siteConfig.ts       Datos centralizados del sitio
+sanity/                 Cliente, consultas GROQ, esquema y datos de respaldo
+```
+
+## Despliegue en Vercel
+
+1. Importa el repositorio y usa el preset de Next.js (build `npm run build`).
+2. Define las variables `NEXT_PUBLIC_*` en *Settings → Environment Variables*.
+3. Añade el dominio de producción en `NEXT_PUBLIC_SITE_URL` para que sitemap y
+   metadatos generen URLs absolutas correctas.
+4. En Sanity, agrega la URL del despliegue en *API → CORS origins* para habilitar
+   la lectura desde producción.
+
+Las páginas que consultan Sanity usan ISR con `revalidate = 60`, por lo que los
+cambios de contenido se reflejan en un máximo de 60 segundos.

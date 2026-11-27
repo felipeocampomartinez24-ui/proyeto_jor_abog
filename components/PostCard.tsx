@@ -63,14 +63,20 @@ export default function PostCard({ post }: PostCardProps) {
         {/* Imagen 16:9 */}
         <Link
           href={postHref}
-          className="block relative aspect-video w-full overflow-hidden bg-[#F1F3FF] border-b border-[#E5E7EB]"
+          className={`block relative aspect-video w-full overflow-hidden border-b border-[#E5E7EB] ${
+            src.includes('elas-logo') ? 'bg-[#FFFFFF]' : 'bg-[#F1F3FF]'
+          }`}
         >
           <Image
             src={src}
             alt={alt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className={`transition-transform duration-300 group-hover:scale-[1.02] ${
+              src.includes('elas-logo')
+                ? 'object-contain p-6'
+                : 'object-cover'
+            }`}
             referrerPolicy="no-referrer"
           />
         </Link>

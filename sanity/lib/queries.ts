@@ -59,6 +59,20 @@ export const POST_BY_SLUG_QUERY = groq`*[_type == "post" && slug.current == $slu
   body
 }`;
 
+function mergeWithFallback(remotePosts: Post[] | null | undefined): Post[] {
+  if (!Array.isArray(remotePosts) || remotePosts.length === 0) {
+    return FALLBACK_POSTS;
+  }
+  const remoteSlugs = new Set(remotePosts.map((post) => post.slug));
+  const remainingFallback = FALLBACK_POSTS.filter(
+    (post) => !remoteSlugs.has(post.slug)
+  );
+  return [...remotePosts, ...remainingFallback].sort(
+    (a, b) =>
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+}
+
 function getFallbackPost(): Post | null {
   return FALLBACK_POSTS.find((post) => post.featured) ?? FALLBACK_POSTS[0] ?? null;
 }
@@ -77,7 +91,7 @@ export async function getAllPosts(): Promise<Post[]> {
       {},
       { next: { revalidate: 60 } }
     );
-    return Array.isArray(posts) && posts.length > 0 ? posts : FALLBACK_POSTS;
+    return mergeWithFallback(posts);
   } catch (error) {
     console.warn('Usando archivo editorial local mientras se conecta Sanity:', error);
     return FALLBACK_POSTS;
@@ -89,12 +103,8 @@ export async function getFeaturedPost(): Promise<Post | null> {
     return getFallbackPost();
   }
   try {
-    const post = await client.fetch<Post | null>(
-      FEATURED_POST_QUERY,
-      {},
-      { next: { revalidate: 60 } }
-    );
-    return post ?? getFallbackPost();
+    const posts = await getAllPosts();
+    return posts.find((post) => post.featured) ?? posts[0] ?? getFallbackPost();
   } catch (error) {
     console.warn('Usando artículo destacado local:', error);
     return getFallbackPost();
@@ -111,10 +121,7 @@ export async function getPostsByCategory(category: CategorySlug): Promise<Post[]
       { category },
       { next: { revalidate: 60 } }
     );
-    if (Array.isArray(posts) && posts.length > 0) {
-      return posts;
-    }
-    return getPostsForCategory(category);
+    return mergeWithFallback(posts).filter((post) => post.category === category);
   } catch (error) {
     console.warn(`Usando artículos locales para la categoría ${category}:`, error);
     return getPostsForCategory(category);

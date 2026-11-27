@@ -42,7 +42,10 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  if (pathname?.startsWith('/studio')) {
+  if (
+    pathname?.startsWith('/studio') ||
+    pathname?.startsWith('/editar')
+  ) {
     return null;
   }
 

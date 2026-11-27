@@ -9,7 +9,10 @@ import { siteConfig } from '@/lib/siteConfig';
 export default function Footer() {
   const pathname = usePathname();
 
-  if (pathname?.startsWith('/studio')) {
+  if (
+    pathname?.startsWith('/studio') ||
+    pathname?.startsWith('/editar')
+  ) {
     return null;
   }
 
@@ -117,12 +120,12 @@ export default function Footer() {
           </p>
 
           <Link
-            href="/studio"
+            href="/editar"
             className="inline-flex items-center gap-1.5 text-white/60 hover:text-[#B48A3E] transition-colors py-1 px-2 rounded-[4px] hover:bg-white/5"
-            title="Panel de administración Sanity Studio"
+            title="Panel privado de gestión editorial"
           >
             <Lock className="w-3.5 h-3.5" />
-            <span>Acceso editorial</span>
+            <span>Acceso Editorial</span>
           </Link>
         </div>
       </div>

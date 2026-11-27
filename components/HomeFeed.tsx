@@ -64,14 +64,24 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
         <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[8px] overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Imagen Destacada (7 columnas en desktop) */}
-            <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] bg-[#0F2942] border-b lg:border-b-0 lg:border-r border-[#E5E7EB]">
+            <div
+              className={`lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] border-b lg:border-b-0 lg:border-r border-[#E5E7EB] ${
+                heroImage.src.includes('elas-logo')
+                  ? 'bg-[#FFFFFF]'
+                  : 'bg-[#0F2942]'
+              }`}
+            >
               <Image
                 src={heroImage.src}
                 alt={heroImage.alt}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
+                className={
+                  heroImage.src.includes('elas-logo')
+                    ? 'object-contain p-8 sm:p-14'
+                    : 'object-cover'
+                }
                 referrerPolicy="no-referrer"
               />
             </div>

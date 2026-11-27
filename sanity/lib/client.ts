@@ -5,5 +5,7 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true,
+  // Lectura directa (sin CDN) para que la revalidación del panel editorial
+  // muestre los cambios de inmediato en la web pública.
+  useCdn: false,
 });

@@ -207,14 +207,24 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         {/* Imagen Destacada */}
         <figure className="my-10">
-          <div className="relative aspect-video w-full overflow-hidden rounded-[4px] border border-[#E5E7EB] bg-[#0F2942]">
+          <div
+            className={`relative aspect-video w-full overflow-hidden rounded-[4px] border border-[#E5E7EB] ${
+              mainImage.src.includes('elas-logo')
+                ? 'bg-[#FFFFFF]'
+                : 'bg-[#0F2942]'
+            }`}
+          >
             <Image
               src={mainImage.src}
               alt={mainImage.alt}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover"
+              className={
+                mainImage.src.includes('elas-logo')
+                  ? 'object-contain p-8 sm:p-12'
+                  : 'object-cover'
+              }
               referrerPolicy="no-referrer"
             />
           </div>

@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
-export const EDITOR_COOKIE = 'criterio_editor_session';
+export const EDITOR_COOKIE = 'elasi_editor_session';
 
 /** Duración de la sesión editorial: 24 horas. */
 export const SESSION_MAX_AGE = 60 * 60 * 24;

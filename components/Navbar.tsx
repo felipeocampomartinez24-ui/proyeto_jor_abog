@@ -2,24 +2,26 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { siteConfig } from '@/lib/siteConfig';
 
 const PUBLICATIONS_LINKS = [
   {
     name: 'Noticias jurídicas',
     href: '/noticias-juridicas',
-    description: 'Jurisprudencia, doctrina y análisis normativo',
+    description: 'Derecho laboral, jurisprudencia y análisis normativo',
   },
   {
     name: 'Bitácora de viaje',
     href: '/bitacora-de-viaje',
-    description: 'Crónicas de ruta, geografía y cuadernos de campo',
+    description: 'Crónicas y relatos del trabajo en el territorio',
   },
   {
     name: 'Cúspides e historias',
     href: '/cuspides-e-historias',
-    description: 'Ensayos históricos, perfiles y memoria institucional',
+    description: 'Historia del movimiento sindical y memoria de las luchas',
   },
 ];
 
@@ -55,13 +57,30 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#E5E7EB] shadow-[0_4px_12px_rgba(17,24,39,0.04)]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-8">
-        {/* Left: Brand Wordmark */}
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-6 sm:gap-8">
+        {/* Left: Logo institucional + nombre */}
         <Link
           href="/"
-          className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942] whitespace-nowrap shrink-0 flex items-center gap-3 group"
+          aria-label="ELASI — Universidad de Caldas, ir al inicio"
+          className="flex items-center gap-3 shrink-0 group"
         >
-          <span>CRITERIO Y RUMBO</span>
+          <Image
+            src={siteConfig.logo.src}
+            alt={siteConfig.logo.alt}
+            width={siteConfig.logo.width}
+            height={siteConfig.logo.height}
+            priority
+            sizes="(max-width: 640px) 120px, 150px"
+            className="h-9 w-auto sm:h-11 transition-opacity group-hover:opacity-90"
+          />
+          <span className="hidden sm:flex flex-col border-l border-[#E5E7EB] pl-3 leading-tight">
+            <span className="font-serif text-lg font-bold tracking-tight text-[#0F2942]">
+              ELASI
+            </span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4B5563]">
+              Universidad de Caldas
+            </span>
+          </span>
         </Link>
 
         {/* Right: Desktop Navigation */}
@@ -104,7 +123,7 @@ export default function Navbar() {
               <div className="absolute right-0 mt-2 w-72 bg-[#FFFFFF] border border-[#E5E7EB] rounded-[4px] shadow-[0_8px_24px_rgba(17,24,39,0.08)] py-2 z-50">
                 <div className="px-4 py-1.5 border-b border-[#E5E7EB] mb-1">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#B48A3E]">
-                    Secciones Editoriales
+                    Secciones editoriales
                   </span>
                 </div>
                 {PUBLICATIONS_LINKS.map((item) => {

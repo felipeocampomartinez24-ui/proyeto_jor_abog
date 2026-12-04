@@ -19,7 +19,7 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
 
   const handleShare = (platform: 'whatsapp' | 'x' | 'facebook') => {
     const url = encodeURIComponent(getArticleUrl());
-    const text = encodeURIComponent(`${title} — Criterio y Rumbo`);
+    const text = encodeURIComponent(`${title} — ${siteConfig.name}`);
 
     let shareUrl = '';
     if (platform === 'whatsapp') {

@@ -84,11 +84,39 @@ export async function generateStaticParams() {
 
 const portableTextComponents: PortableTextComponents = {
   block: {
-    normal: ({ children }) => (
-      <p className="text-[18px] leading-[30px] text-[#111827] mb-6">
-        {children}
-      </p>
-    ),
+    normal: ({ children, value }) => {
+      const plainText = (
+        Array.isArray(value?.children) ? value.children : []
+      )
+        .map((child) =>
+          child && typeof child === 'object' && 'text' in child
+            ? String((child as { text?: string }).text ?? '')
+            : ''
+        )
+        .join('');
+
+      if (/^\d+\.\s/.test(plainText)) {
+        return (
+          <p className="mb-4 rounded-[6px] border-l-4 border-[#B48A3E] bg-[#FAFAFA] px-5 py-4 text-[17px] leading-[28px] text-[#111827]">
+            {children}
+          </p>
+        );
+      }
+
+      if (plainText.startsWith('•')) {
+        return (
+          <p className="mb-2.5 pl-4 text-[17px] leading-[28px] text-[#111827]">
+            {children}
+          </p>
+        );
+      }
+
+      return (
+        <p className="text-[18px] leading-[30px] text-[#111827] mb-6">
+          {children}
+        </p>
+      );
+    },
     h2: ({ children }) => (
       <h2 className="font-serif text-[28px] leading-[36px] font-semibold text-[#111827] mt-10 mb-4 pb-2 border-b border-[#E5E7EB]">
         {children}
@@ -209,7 +237,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <figure className="my-10">
           <div
             className={`relative aspect-video w-full overflow-hidden rounded-[4px] border border-[#E5E7EB] ${
-              mainImage.src.includes('elas-logo')
+              mainImage.src.includes('elasi-logo')
                 ? 'bg-[#FFFFFF]'
                 : 'bg-[#0F2942]'
             }`}
@@ -221,7 +249,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               priority
               sizes="(max-width: 768px) 100vw, 768px"
               className={
-                mainImage.src.includes('elas-logo')
+                mainImage.src.includes('elasi-logo')
                   ? 'object-contain p-8 sm:p-12'
                   : 'object-cover'
               }

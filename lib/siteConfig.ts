@@ -1,42 +1,48 @@
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://criterioyrumbo.vercel.app'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://elasi.ucaldas.edu.co'
 ).replace(/\/+$/, '');
 
-const whatsappUrl = process.env.NEXT_PUBLIC_WHATSAPP_URL?.trim() || '';
+const mapsUrl =
+  process.env.NEXT_PUBLIC_MAPS_URL ||
+  'https://www.google.com/maps/search/?api=1&query=Universidad+de+Caldas+Sede+Palogrande+Manizales';
 
 export const siteConfig = {
-  name: 'Criterio y Rumbo',
-  title: 'Criterio y Rumbo — Jurisprudencia, Bitácora & Cultura',
+  name: 'ELASI',
+  fullName: 'Escuela Laboral y Sindical',
+  institution: 'Universidad de Caldas',
+  title: 'ELASI — Escuela Laboral y Sindical · Universidad de Caldas',
   description:
-    'Portal editorial de análisis jurídico, bitácora de viaje y crónicas de cúspides e historias con rigor académico y vocación literaria.',
+    'Portal de la Escuela Laboral y Sindical (ELASI) de la Universidad de Caldas: conocimiento jurídico, investigación y defensa de los derechos laborales y sindicales.',
   footerDescription:
-    'Portal editorial dedicado al pensamiento jurídico riguroso, la crónica geográfica de largo aliento y la memoria histórica de las instituciones. Un espacio de lectura pausada, reflexión académica y vocación humanista.',
+    'La Escuela Laboral y Sindical (ELASI) de la Universidad de Caldas articula docencia, investigación y proyección social para la defensa de los derechos laborales y sindicales y la construcción de una sociedad más justa.',
   url: siteUrl,
   locale: 'es_CO',
-  contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'consejo@criterioyrumbo.org',
-    city: process.env.NEXT_PUBLIC_CONTACT_CITY || 'Bogotá, Colombia',
-    whatsapp: whatsappUrl
-      ? {
-          href: whatsappUrl,
-          display:
-            process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || 'WhatsApp editorial',
-        }
-      : null,
+  logo: {
+    src: '/images/elasi-logo.webp',
+    alt: 'ELASI — Escuela Laboral y Sindical, Universidad de Caldas',
+    width: 371,
+    height: 128,
   },
-  social: [
-    {
-      name: 'X (Twitter)',
-      href: process.env.NEXT_PUBLIC_SOCIAL_X || 'https://twitter.com',
+  contact: {
+    email:
+      process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
+      'clinica.juridica@ucaldas.edu.co',
+    city: process.env.NEXT_PUBLIC_CONTACT_CITY || 'Manizales, Caldas',
+    address:
+      'Sede Palogrande, segundo piso — Universidad de Caldas, Manizales',
+    mapsUrl,
+    semillero: {
+      name: 'Semillero Ius Variandi',
+      contactName: 'Ángela Eliana Corrales',
+      email: 'angela.corrales@ucaldas.edu.co',
+      phone: '(606) 878 1500, ext. 22128',
+      phoneHref: 'tel:+576068781500',
     },
-    {
-      name: 'LinkedIn',
-      href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://linkedin.com',
+    clinica: {
+      name: 'Clínica Sociojurídica',
+      email: 'clinica.juridica@ucaldas.edu.co',
+      address:
+        'Sede Palogrande, segundo piso — Universidad de Caldas, Manizales',
     },
-    {
-      name: 'Facebook',
-      href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || 'https://facebook.com',
-    },
-  ],
-  issn: process.env.NEXT_PUBLIC_ISSN || null,
-};
+  },
+} as const;

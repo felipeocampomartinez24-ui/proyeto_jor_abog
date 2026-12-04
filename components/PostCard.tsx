@@ -64,7 +64,7 @@ export default function PostCard({ post }: PostCardProps) {
         <Link
           href={postHref}
           className={`block relative aspect-video w-full overflow-hidden border-b border-[#E5E7EB] ${
-            src.includes('elas-logo') ? 'bg-[#FFFFFF]' : 'bg-[#F1F3FF]'
+            src.includes('elasi-logo') ? 'bg-[#FFFFFF]' : 'bg-[#F1F3FF]'
           }`}
         >
           <Image
@@ -73,7 +73,7 @@ export default function PostCard({ post }: PostCardProps) {
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className={`transition-transform duration-300 group-hover:scale-[1.02] ${
-              src.includes('elas-logo')
+              src.includes('elasi-logo')
                 ? 'object-contain p-6'
                 : 'object-cover'
             }`}

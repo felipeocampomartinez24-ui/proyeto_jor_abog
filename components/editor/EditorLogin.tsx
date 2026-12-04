@@ -64,8 +64,8 @@ export default function EditorLogin() {
           </h1>
           <div className="mx-auto mt-4 h-[2px] w-12 bg-[#B48A3E]" />
           <p className="mt-4 text-sm leading-relaxed text-[#4B5563]">
-            Ingresa la contraseña del consejo editorial para administrar las
-            publicaciones de Criterio y Rumbo.
+            Ingresa la contraseña del equipo editorial para administrar las
+            publicaciones de ELASI.
           </p>
         </div>
 

@@ -4,7 +4,7 @@ const API_VERSION_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 const PLACEHOLDER_PROJECT_IDS = new Set([
   'tu_project_id_de_sanity',
-  'criterioyrumbo',
+  'elasi-ucaldas',
 ]);
 
 const rawProjectId = (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? '').trim();
@@ -22,7 +22,7 @@ const isValidDataset =
 const isValidApiVersion =
   rawApiVersion.length > 0 && API_VERSION_PATTERN.test(rawApiVersion);
 
-export const projectId = isValidProjectId ? rawProjectId : 'criterioyrumbo';
+export const projectId = isValidProjectId ? rawProjectId : 'elasi-ucaldas';
 export const dataset = isValidDataset ? rawDataset : 'production';
 export const apiVersion = isValidApiVersion ? rawApiVersion : '2024-11-01';
 

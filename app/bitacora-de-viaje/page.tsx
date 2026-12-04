@@ -2,13 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getPostsByCategory } from '@/sanity/lib/queries';
 import CategoryListing from '@/components/CategoryListing';
+import { siteConfig } from '@/lib/siteConfig';
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Bitácora de viaje — Criterio y Rumbo',
+  title: `Bitácora de viaje — ${siteConfig.name}`,
   description:
-    'Crónicas geográficas, cuadernos de campo y reflexiones de ruta a través de cordilleras, puertos históricos y fronteras culturales.',
+    'Crónicas y relatos de campo sobre el trabajo, los territorios y las comunidades que acompañan la Escuela Laboral y Sindical.',
 };
 
 export default async function BitacoraDeViajePage() {

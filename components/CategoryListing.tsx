@@ -60,12 +60,8 @@ export default function CategoryListing({
             Aún no hay publicaciones en {title}
           </h2>
           <p className="text-sm text-[#4B5563] max-w-md mx-auto">
-            Puedes redactar y publicar el primer artículo de esta sección desde
-            el panel de Sanity Studio en{' '}
-            <Link href="/studio" className="text-[#0F2942] underline">
-              /studio
-            </Link>
-            .
+            Muy pronto publicaremos nuevos análisis, crónicas e investigaciones
+            de la Escuela Laboral y Sindical en esta sección.
           </p>
         </div>
       )}

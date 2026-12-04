@@ -2,13 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getPostsByCategory } from '@/sanity/lib/queries';
 import CategoryListing from '@/components/CategoryListing';
+import { siteConfig } from '@/lib/siteConfig';
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Cúspides e historias — Criterio y Rumbo',
+  title: `Cúspides e historias — ${siteConfig.name}`,
   description:
-    'Ensayos históricos, perfiles biográficos de juristas y humanistas, y episodios cumbre que definieron el rumbo de las instituciones.',
+    'Historia del movimiento sindical, perfiles de líderes sociales y episodios que marcaron la conquista de los derechos laborales.',
 };
 
 export default async function CuspidesEHistoriasPage() {

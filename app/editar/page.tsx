@@ -11,8 +11,8 @@ import { isSanityWriteConfigured } from '@/sanity/lib/writeClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Acceso Editorial — Criterio y Rumbo',
-  description: 'Panel privado de gestión editorial.',
+  title: 'Acceso Editorial — ELASI',
+  description: 'Panel privado de gestión editorial de ELASI.',
   robots: {
     index: false,
     follow: false,
@@ -46,7 +46,7 @@ export default async function EditorPage() {
             href="/"
             className="flex items-baseline gap-2 font-serif text-lg font-bold tracking-tight text-[#0F2942]"
           >
-            CRITERIO Y RUMBO
+            ELASI
             <span className="hidden text-[10px] font-sans font-semibold uppercase tracking-[0.14em] text-[#B48A3E] sm:inline">
               Panel editorial
             </span>

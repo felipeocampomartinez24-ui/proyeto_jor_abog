@@ -40,8 +40,12 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
 
   const filteredPosts =
     selectedCategory === 'all'
-      ? visiblePosts
-      : visiblePosts.filter((post) => post.category === selectedCategory);
+      ? visiblePosts.filter((post) => post._id !== heroPost?._id)
+      : visiblePosts.filter(
+          (post) =>
+            post._id !== heroPost?._id &&
+            post.category === selectedCategory
+        );
 
   if (!heroPost || !heroImage) {
     return (
@@ -50,8 +54,7 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
           Aún no hay publicaciones disponibles.
         </p>
         <p className="text-sm text-[#4B5563]">
-          Publica el primer artículo desde el Estudio Editorial para iniciar la
-          portada.
+          Las publicaciones de la Escuela Laboral y Sindical aparecerán aquí.
         </p>
       </div>
     );
@@ -66,7 +69,7 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
             {/* Imagen Destacada (7 columnas en desktop) */}
             <div
               className={`lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] border-b lg:border-b-0 lg:border-r border-[#E5E7EB] ${
-                heroImage.src.includes('elas-logo')
+                heroImage.src.includes('elasi-logo')
                   ? 'bg-[#FFFFFF]'
                   : 'bg-[#0F2942]'
               }`}
@@ -78,7 +81,7 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
                 priority
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className={
-                  heroImage.src.includes('elas-logo')
+                  heroImage.src.includes('elasi-logo')
                     ? 'object-contain p-8 sm:p-14'
                     : 'object-cover'
                 }
@@ -90,7 +93,7 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
             <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between bg-[#FFFFFF]">
               <div className="space-y-4">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#B48A3E]">
-                  <span>Edición Principal</span>
+                  <span>Publicación destacada</span>
                   <span aria-hidden="true">·</span>
                   <Link
                     href={heroPost.category ? `/${heroPost.category}` : '/'}
@@ -138,7 +141,7 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
                     href={heroPost.slug ? `/articulo/${heroPost.slug}` : '/'}
                     className="inline-flex items-center gap-2 bg-[#0F2942] text-[#FFFFFF] text-sm font-medium px-5 py-2.5 rounded-[4px] hover:bg-[#0F2942]/90 transition-colors"
                   >
-                    <span>Leer ensayo completo</span>
+                    <span>Leer artículo completo</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -153,10 +156,10 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E7EB]">
           <div>
             <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#B48A3E] block mb-1">
-              Hemeroteca & Cuadernos
+              Archivo editorial
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#111827]">
-              Publicaciones Recientes
+              Publicaciones
             </h2>
           </div>
 
@@ -198,11 +201,11 @@ export default function HomeFeed({ featuredPost, posts }: HomeFeedProps) {
         ) : (
           <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[4px] p-12 text-center space-y-3">
             <p className="font-serif text-xl text-[#111827]">
-              No se encontraron publicaciones en esta categoría.
+              Aún no hay más publicaciones en esta sección.
             </p>
             <p className="text-sm text-[#4B5563]">
-              Selecciona otra sección o publica un nuevo artículo desde el
-              Estudio Editorial.
+              Muy pronto publicaremos nuevos análisis, crónicas e
+              investigaciones de la Escuela.
             </p>
           </div>
         )}

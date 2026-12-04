@@ -209,7 +209,7 @@ export default function EditorDashboard({
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B48A3E]">
-            Consejo editorial
+            Equipo editorial
           </p>
           <h1 className="font-serif text-3xl font-bold tracking-[-0.02em] text-[#0F2942] sm:text-4xl">
             {mode === 'form'

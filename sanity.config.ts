@@ -7,7 +7,7 @@ export default defineConfig({
   basePath: '/studio',
   projectId,
   dataset,
-  title: 'Criterio y Rumbo — Estudio Editorial',
+  title: 'ELASI — Estudio Editorial',
   apiVersion,
   schema,
   plugins: [structureTool()],

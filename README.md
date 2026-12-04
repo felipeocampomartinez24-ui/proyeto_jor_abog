@@ -1,9 +1,12 @@
-# Criterio y Rumbo
+# ELASI — Escuela Laboral y Sindical
 
-Portal editorial construido con Next.js 15 (App Router), Tailwind CSS v4 y Sanity CMS v4.
-Publica tres secciones fijas —**Noticias Jurídicas**, **Bitácora de Viaje** y **Cúspides e Historias**—
-con lectura optimizada, metadatos OpenGraph, un estudio editorial embebido en `/studio` y un
-panel privado de gestión editorial en `/editar`.
+Portal oficial de la **Escuela Laboral y Sindical (ELASI)** de la **Universidad de Caldas**.
+Construido con Next.js 15 (App Router), Tailwind CSS v4 y Sanity CMS v4.
+
+Reúne el trabajo del **Semillero Ius Variandi** y la **Clínica Sociojurídica** en tres secciones
+editoriales —**Noticias Jurídicas**, **Bitácora de Viaje** y **Cúspides e Historias**— con lectura
+optimizada, metadatos OpenGraph, un estudio editorial embebido en `/studio` y un panel privado de
+gestión editorial en `/editar`.
 
 ## Requisitos
 
@@ -36,14 +39,9 @@ Esto permite desarrollar la interfaz sin credenciales del CMS.
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Para CMS | Versión de API en formato `YYYY-MM-DD`. |
 | `SANITY_API_WRITE_TOKEN` | Para `/editar` | Token de Sanity con permiso de edición. **Solo servidor**, sin prefijo `NEXT_PUBLIC_`. |
 | `EDITOR_PASSWORD` | No | Contraseña del panel `/editar` (por defecto `123`). |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | No | Correo del consejo editorial. |
-| `NEXT_PUBLIC_CONTACT_CITY` | No | Ciudad de la redacción. |
-| `NEXT_PUBLIC_WHATSAPP_URL` | No | Enlace `https://wa.me/...`. Si está vacío, no se muestra. |
-| `NEXT_PUBLIC_WHATSAPP_DISPLAY` | No | Texto visible del enlace de WhatsApp. |
-| `NEXT_PUBLIC_ISSN` | No | ISSN digital. Si está vacío, no se muestra. |
-| `NEXT_PUBLIC_SOCIAL_X` | No | Perfil de X (Twitter). |
-| `NEXT_PUBLIC_SOCIAL_LINKEDIN` | No | Perfil de LinkedIn. |
-| `NEXT_PUBLIC_SOCIAL_FACEBOOK` | No | Página de Facebook. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | No | Correo de contacto institucional. |
+| `NEXT_PUBLIC_CONTACT_CITY` | No | Ciudad de la sede. |
+| `NEXT_PUBLIC_MAPS_URL` | No | Enlace a la ubicación de la sede en Google Maps. |
 
 Las variables `NEXT_PUBLIC_*` se exponen al cliente. `SANITY_API_WRITE_TOKEN` y
 `EDITOR_PASSWORD` son secretos de servidor y nunca deben llevar el prefijo `NEXT_PUBLIC_`.
@@ -75,7 +73,7 @@ Las variables `NEXT_PUBLIC_*` se exponen al cliente. `SANITY_API_WRITE_TOKEN` y
 - `/bitacora-de-viaje`
 - `/cuspides-e-historias`
 - `/articulo/[slug]` — detalle con PortableText, metadatos y botones de compartir.
-- `/historia-y-contactos` — reseña editorial y canales de contacto.
+- `/historia-y-contactos` — historia institucional de ELASI y canales de contacto.
 - `/editar` — panel privado de gestión editorial (bloqueado en `robots.txt`).
 - `/studio` — Sanity Studio embebido (bloqueado en `robots.txt`).
 - `/robots.txt` y `/sitemap.xml` — generados dinámicamente.
@@ -87,6 +85,7 @@ app/                    Rutas del App Router
 components/             Componentes de presentación
 lib/siteConfig.ts       Datos centralizados del sitio
 sanity/                 Cliente, consultas GROQ, esquema y datos de respaldo
+public/images/          Logotipo institucional e imágenes locales
 ```
 
 ## Despliegue en Vercel
@@ -103,3 +102,9 @@ sanity/                 Cliente, consultas GROQ, esquema y datos de respaldo
 Las páginas que consultan Sanity usan ISR con `revalidate = 60`. El panel `/editar`
 revalida la portada, las secciones y la nota al guardar, por lo que los cambios del
 panel se reflejan de inmediato.
+
+## Imágenes
+
+El logotipo institucional vive en `public/images/elasi-logo.webp` y se usa en la barra de
+navegación y el pie de página. Las imágenes locales están comprimidas para reducir el consumo
+del plan gratuito de Vercel; las imágenes subidas desde `/editar` se sirven desde el CDN de Sanity.
